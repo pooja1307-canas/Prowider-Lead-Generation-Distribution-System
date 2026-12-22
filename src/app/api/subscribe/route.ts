@@ -1,0 +1,3 @@
+import {NextResponse} from "next/server";import {z} from "zod";import {db} from "@/lib/db";import {requireAdmin} from "@/lib/auth";
+const schema=z.object({providerId:z.number().int().min(1).max(8),amountPaise:z.number().int().nonnegative().default(0)});
+export async function POST(req:Request){try{await requireAdmin();const body=schema.parse(await req.json());const payment=await db.payment.create({data:{providerId:body.providerId,amountPaise:body.amountPaise,status:"PENDING"}});return NextResponse.json({paymentId:payment.id,status:payment.status},{status:201});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Invalid request"},{status:401});}}

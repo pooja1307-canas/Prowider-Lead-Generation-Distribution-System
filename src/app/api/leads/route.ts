@@ -1,0 +1,5 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { createAndDistribute } from "@/lib/distribution";
+const schema=z.object({customerName:z.string().trim().min(2).max(100),mobile:z.string().trim().regex(/^[6-9]\d{9}$/,"Enter a valid 10-digit Indian mobile number"),city:z.string().trim().min(2).max(100),description:z.string().trim().min(10).max(2000),serviceId:z.coerce.number().int().min(1).max(3)});
+export async function POST(req:Request){try{const parsed=schema.safeParse(await req.json());if(!parsed.success)return NextResponse.json({error:parsed.error.issues[0]?.message||"Invalid input"},{status:400});const result=await createAndDistribute(parsed.data);return NextResponse.json(result,{status:201});}catch(error){if(typeof error==="object"&&error&&"code"in error&&(error as {code:string}).code==="P2002")return NextResponse.json({error:"This mobile number has already submitted this service."},{status:409});console.error(error);return NextResponse.json({error:"Could not save enquiry. Please retry."},{status:500});}}

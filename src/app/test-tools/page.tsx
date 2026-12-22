@@ -1,0 +1,2 @@
+import TestTools from "@/components/test-tools";
+export default function TestToolsPage(){return <div><p className="text-sm font-semibold uppercase tracking-widest text-cyan-700">QA workspace</p><h1 className="mt-2 text-3xl font-bold">Test tools</h1><p className="mt-2 text-slate-600">Protected operations for lead concurrency, allocation recovery and quota inspection.</p><TestTools/></div>}

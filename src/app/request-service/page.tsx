@@ -1,0 +1,2 @@
+import RequestForm from "@/components/request-form";
+export default function RequestServicePage(){return <div className="mx-auto max-w-2xl"><p className="text-sm font-semibold uppercase tracking-widest text-cyan-700">Customer enquiry</p><h1 className="mt-2 text-3xl font-bold">Request a service</h1><p className="mt-2 text-slate-600">Share your requirement. We will route it to eligible service providers.</p><div className="mt-7 rounded-2xl border bg-white p-6 shadow-sm"><RequestForm/></div></div>}

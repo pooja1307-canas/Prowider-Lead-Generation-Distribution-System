@@ -1,0 +1,2 @@
+import Dashboard from "@/components/dashboard";
+export default function DashboardPage(){return <div><p className="text-sm font-semibold uppercase tracking-widest text-cyan-700">Operations</p><h1 className="mt-2 text-3xl font-bold">Provider dashboard</h1><p className="mt-2 text-slate-600">Live view of provider assignments, monthly quota and pending allocations.</p><Dashboard/></div>}

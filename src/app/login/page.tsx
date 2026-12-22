@@ -1,0 +1,2 @@
+import LoginForm from "@/components/login-form";
+export default function LoginPage(){return <div className="mx-auto max-w-md rounded-2xl border bg-white p-7"><h1 className="text-2xl font-bold">Admin login</h1><p className="mt-2 text-sm text-slate-500">Sign in to access protected test operations.</p><LoginForm/></div>}
